@@ -1,0 +1,240 @@
+[
+  {
+    "category": "THUẾ ĐIỆN TỬ",
+    "items": [
+      {
+        "name": "eSigner 1.1.0",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/eSigner_1.1.0_setup-1-1.zip"
+      },
+      {
+        "name": "CT Signing Hub",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/CTSigningHub_signed_1.2-1.rar",
+        "installer": "CTSigningHub.exe",
+        "silent_args": [
+          "/qn"
+        ],
+        "timeout_seconds": 900,
+        "detect_name": "CTSigningHub"
+      },
+      {
+        "name": "JAVA HẢI QUAN",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/jre-7u3-windows-i586-1.zip",
+        "installer": "jre-7u3-windows-i586.exe",
+        "silent_args": [
+          "/s"
+        ],
+        "timeout_seconds": 900
+      },
+      {
+        "name": "Ký file XML Offline",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/KyOfflineXML.zip"
+      },
+      {
+        "name": "HTKK 5.7.6",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/HTKK_v5.7.6_signed.rar"
+      },
+      {
+        "name": "ITAXVIEWER",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/iTaxViewer2.8.2.zip"
+      }
+    ]
+  },
+  {
+    "category": "VINA-CA SMART SIGN",
+    "items": [
+      {
+        "name": "Token manager Vina-CA V3",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vinaca3.1-1.rar"
+      },
+      {
+        "name": "Token manager Vina-CA V5",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vinacav5.rar"
+      },
+      {
+        "name": "Token manager Vina-CA V6",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/setuptokenv6.rar"
+      },
+      {
+        "name": "Tool ký hoá đơn VINA (SMARTVAS)",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/SmartVas3.0Setup.rar"
+      },
+      {
+        "name": "TOOL GEN",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/gen-vina.rar"
+      }
+    ]
+  },
+  {
+    "category": "FAST-CA",
+    "items": [
+      {
+        "name": "FAST TOKEN V1",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Setup-FAST.exe_.zip"
+      },
+      {
+        "name": "CYBER SIGN (KÍ HOÁ ĐƠN + BHXH)",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/CyberSignClient.zip",
+        "installer": "CyberSignClient.exe",
+        "silent_args": [
+          "/q"
+        ],
+        "timeout_seconds": 900
+      }
+    ]
+  },
+  {
+    "category": "EASY-CA",
+    "items": [
+      {
+        "name": "Token manager",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/easyca_csp11_v1_installer.rar"
+      },
+      {
+        "name": "Token manager (Update)",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/easyca_csp11_v1_mgr_update-moi-nhat.zip"
+      },
+      {
+        "name": "Tool ký hoá đơn EASY",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/EasyInvoiceSigningTool10022023.zip"
+      }
+    ]
+  },
+  {
+    "category": "VIETTEL-CA",
+    "items": [
+      {
+        "name": "Token manager Viettel-CA V6",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Token-Viettel-V6.zip"
+      },
+      {
+        "name": "Token manager Viettel-CA V5",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/viettel-ca_v5_mgr_update_20231031.zip"
+      },
+      {
+        "name": "Tool ký BHXH VIETTEL",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vBHXHSigningToolSocket_Setup_30.zip"
+      },
+      {
+        "name": "Tool ký hoá đơn (Sinvoice)",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Viettel_tool_ki_so_v1.0.5.rar"
+      },
+      {
+        "name": "Tool gen viettel",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vt-gen.zip"
+      },
+      {
+        "name": "Tool kí hợp đồng điện tử viettel",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Tool-ki-hop-dong-VIETTEL.rar"
+      }
+    ]
+  },
+  {
+    "category": "NC-CA",
+    "items": [
+      {
+        "name": "Token manager",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/ncca_csp11_v1.rar",
+        "timeout_seconds": 900
+      }
+    ]
+  },
+  {
+    "category": "FPT-CA",
+    "items": [
+      {
+        "name": "Token manager V3",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/FPT_Installer_3.rar"
+      },
+      {
+        "name": "Token manager V4",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/FPT-V4.rar"
+      },
+      {
+        "name": "Tool gia hạn FPT",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/FPT_Installer_encrypt169.rar"
+      }
+    ]
+  },
+  {
+    "category": "VIN-CA",
+    "items": [
+      {
+        "name": "Token manager",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/VIN-CA-Token-Manager-v1.zip"
+      },
+      {
+        "name": "Tool Gen VINCA",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/VIN-CA-Token-Manager-v1-1.zip"
+      }
+    ]
+  },
+  {
+    "category": "PHẦN MỀM HỖ TRỢ",
+    "items": [
+      {
+        "name": "UltraViewer 6.6.124",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/UltraViewer_setup_6.6.124_vi.rar"
+      },
+      {
+        "name": "Foxit Reader",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/foxitreader901-enu-setup-1.rar"
+      },
+      {
+        "name": "Java Plug-in 7u3",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/jre-7u3-windows-i586.zip",
+        "silent_args": [
+          "/s"
+        ],
+        "timeout_seconds": 900
+      },
+      {
+        "name": "Java Plug-in 7u79",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/08/jdk-7u79-windows-i586.rar",
+        "silent_args": [
+          "/s"
+        ],
+        "timeout_seconds": 900
+      },
+      {
+        "name": "Java Plug-in 8u121",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/jre-8u121-windows-i586-1.rar",
+        "silent_args": [
+          "/s"
+        ],
+        "timeout_seconds": 900
+      },
+      {
+        "name": "Java Plug-in 8u251",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/jre-8u121-windows-i586.rar",
+        "silent_args": [
+          "/s"
+        ],
+        "timeout_seconds": 900
+      },
+      {
+        "name": "Firefox 47",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/08/Firefox-Setup-47.0.rar"
+      },
+      {
+        "name": "Firefox 49",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/08/firefox_4902_32bit.rar"
+      },
+      {
+        "name": "Cốc Cốc 80",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/standalone_coccoc_vi_machine-version-80.rar"
+      },
+      {
+        "name": "Trình duyệt sfive (hải quan 24/7)",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/sfive-browser.rar"
+      },
+      {
+        "name": "PM KÍ PDF NEAC",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/NEAC_Signed_Soft_v1.6.rar"
+      },
+      {
+        "name": "Tool ký kho bạc nhà nước 2.0",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/SignatureAppXp_Setup_2.0.rar"
+      }
+    ]
+  }
+]

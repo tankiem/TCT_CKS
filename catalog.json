@@ -116,7 +116,12 @@
       },
       {
         "name": "Tool ký hoá đơn (Sinvoice)",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Viettel_tool_ki_so_v1.0.5.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Viettel_tool_ki_so_v1.0.5.rar",
+        "installer": "Viettel_tool_ki_so_v1.0.5.exe",
+        "silent_args": [
+          "/q"
+        ],
+        "timeout_seconds": 900
       },
       {
         "name": "Tool gen viettel",

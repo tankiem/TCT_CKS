@@ -241,5 +241,25 @@
         "url": "https://chukysoca.com/wp-content/uploads/2026/07/SignatureAppXp_Setup_2.0.rar"
       }
     ]
+  },
+  {
+    "category": "VNPT-CA",
+    "items": [
+      {
+        "name": "PLUGIN GIA HẠN + CẤP MỚI",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/VNPT_CAMS_Plugin_Setup.rar",
+        "timeout_seconds": 900
+      },
+      {
+        "name": "PLUGIN HOÁ ĐƠN + KÍ HỢP ĐỒNG + DVC",
+        "url": "https://smartca.vnpt.vn/download/VNPT-CA%20Plugin_Office_Setup.exe",
+        "timeout_seconds": 900
+      },
+      {
+        "name": "TOKEN ADMIN V8",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vnpt-ca_mgr_ADMIN_v8.rar",
+        "timeout_seconds": 900
+      }
+    ]
   }
 ]

@@ -1,9 +1,0 @@
-{
-  "_comment": "Cấu hình giữ nguyên URL chính chủ hoặc metadata cài đặt riêng khi chạy scripts/sync_catalog.py. Key là '<CATEGORY> :: <ITEM NAME>' (không phân biệt hoa thường).",
-  "overrides": {
-    "VNPT-CA :: PLUGIN HOÁ ĐƠN + KÍ HỢP ĐỒNG + DVC": {
-      "url": "https://smartca.vnpt.vn/download/VNPT-CA%20Plugin_Office_Setup.exe",
-      "timeout_seconds": 900
-    }
-  }
-}

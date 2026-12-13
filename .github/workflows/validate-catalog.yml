@@ -1,0 +1,42 @@
+name: Validate catalog.json
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "catalog.json"
+      - "scripts/validate_catalog.py"
+      - ".github/workflows/validate-catalog.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "catalog.json"
+      - "scripts/validate_catalog.py"
+  schedule:
+    # Chạy định kỳ mỗi thứ Hai lúc 08:00 giờ Việt Nam (01:00 UTC)
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+    inputs:
+      check_links:
+        description: "Kiểm tra kết nối trực tiếp tới toàn bộ link tải"
+        type: boolean
+        default: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate JSON schema & consistency
+        run: python3 scripts/validate_catalog.py catalog.json
+
+      - name: Check live download URLs
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.check_links }}
+        run: python3 scripts/validate_catalog.py catalog.json --check-links --workers 4 --timeout 25 --retries 2

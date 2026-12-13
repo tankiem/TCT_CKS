@@ -1,0 +1,56 @@
+name: Sync catalog.json from Website
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: "URL trang tải phần mềm nguồn"
+        type: string
+        default: "https://chukysoca.com/phan-mem/"
+      dry_run:
+        description: "Chỉ xem trước thay đổi (không commit)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync catalog from website
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 scripts/sync_catalog.py --source-url "$SOURCE_URL"
+          else
+            python3 scripts/sync_catalog.py --source-url "$SOURCE_URL" --write
+          fi
+
+      - name: Validate updated catalog.json
+        if: ${{ !inputs.dry_run }}
+        run: python3 scripts/validate_catalog.py catalog.json
+
+      - name: Commit and push if changed
+        if: ${{ !inputs.dry_run }}
+        run: |
+          if git diff --quiet catalog.json; then
+            echo "No changes to catalog.json."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git commit -m "chore(catalog): sync catalog.json from website"
+          git push

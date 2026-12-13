@@ -3,8 +3,16 @@
     "category": "THUẾ ĐIỆN TỬ",
     "items": [
       {
+        "name": "HQ LSDL",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/eSign_v20261028.zip"
+      },
+      {
         "name": "eSigner 1.1.0",
         "url": "https://chukysoca.com/wp-content/uploads/2026/07/eSigner_1.1.0_setup-1-1.zip"
+      },
+      {
+        "name": "kí pdf dvc",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Signing-agent-20261030-1123.zip"
       },
       {
         "name": "CT Signing Hub",
@@ -186,7 +194,7 @@
       },
       {
         "name": "Java Plug-in 7u3",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/jre-7u3-windows-i586.zip",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/jre-7u3-windows-i586-1.zip",
         "silent_args": [
           "/s"
         ],

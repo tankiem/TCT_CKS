@@ -38,12 +38,12 @@
         "url": "https://chukysoca.com/wp-content/uploads/2026/07/KyOfflineXML.zip"
       },
       {
-        "name": "HTKK 5.7.6",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/HTKK_v5.7.6_signed.rar"
+        "name": "HTKK",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/HTKK_v5.8.6_signed.rar"
       },
       {
         "name": "ITAXVIEWER",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/iTaxViewer2.8.2.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/iTaxViewer2.9.3v.zip"
       }
     ]
   },
@@ -81,7 +81,7 @@
       },
       {
         "name": "CYBER SIGN (KÍ HOÁ ĐƠN + BHXH)",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/CyberSignClient.zip",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/CyberSignClient.rar",
         "installer": "CyberSignClient.exe",
         "silent_args": [
           "/q"
@@ -112,11 +112,11 @@
     "items": [
       {
         "name": "Token manager Viettel-CA V6",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Token-Viettel-V6.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Token-Viettel-V6.rar"
       },
       {
         "name": "Token manager Viettel-CA V5",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/viettel-ca_v5_mgr_update_20231031.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Setup_Viettel-CA_v5.rar"
       },
       {
         "name": "Tool ký BHXH VIETTEL",

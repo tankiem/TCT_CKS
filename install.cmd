@@ -350,7 +350,7 @@ echo    3. ki-pdf-dvc           - ki pdf dvc
 echo    4. ctsigninghub         - CT Signing Hub
 echo    5. java-haiquan         - JAVA HAI QUAN
 echo    6. ky-xml-offline       - Ky file XML Offline
-echo    7. htkk                 - HTKK 5.7.6
+echo    7. htkk                 - HTKK
 echo    8. itaxviewer           - ITAXVIEWER
 echo.
 echo === VINA-CA SMART SIGN ===
@@ -548,14 +548,14 @@ exit /b 0
 
 :item_7
 set "ITEM_SLUG=htkk"
-set "ITEM_NAME=HTKK 5.7.6"
-set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/HTKK_v5.7.6_signed.rar"
+set "ITEM_NAME=HTKK"
+set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/HTKK_v5.8.6_signed.rar"
 exit /b 0
 
 :item_8
 set "ITEM_SLUG=itaxviewer"
 set "ITEM_NAME=ITAXVIEWER"
-set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/iTaxViewer2.8.2.zip"
+set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/iTaxViewer2.9.3v.zip"
 exit /b 0
 
 :item_9
@@ -597,7 +597,7 @@ exit /b 0
 :item_15
 set "ITEM_SLUG=cybersign"
 set "ITEM_NAME=CYBER SIGN (KI HOA DON + BHXH)"
-set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/CyberSignClient.zip"
+set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/CyberSignClient.rar"
 set "ITEM_INST=CyberSignClient.exe"
 set "ITEM_ARGS=/q"
 exit /b 0
@@ -623,13 +623,13 @@ exit /b 0
 :item_19
 set "ITEM_SLUG=viettel-v6"
 set "ITEM_NAME=Token manager Viettel-CA V6"
-set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/Token-Viettel-V6.zip"
+set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/Token-Viettel-V6.rar"
 exit /b 0
 
 :item_20
 set "ITEM_SLUG=viettel-v5"
 set "ITEM_NAME=Token manager Viettel-CA V5"
-set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/viettel-ca_v5_mgr_update_20231031.zip"
+set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/Setup_Viettel-CA_v5.rar"
 exit /b 0
 
 :item_21

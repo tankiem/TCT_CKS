@@ -1,11 +1,14 @@
 ﻿<#
 .SYNOPSIS
     Cài đặt nhanh riêng lẻ 1 hoặc nhiều plugin từ catalog.json của tankiem/TCT_CKS.
+    Tự động cài ngầm (silent) và tự động mở chương trình sau khi cài xong.
 .EXAMPLE
-    # Cài 1 phần mềm:
+    # Cài 1 phần mềm (tự silent + tự mở sau khi cài):
     .\install.ps1 -App esigner
     # Cài nhiều phần mềm cùng lúc:
     .\install.ps1 -App esigner, htkk, vnpt-hoadon
+    # Không tự mở chương trình sau khi cài:
+    .\install.ps1 -App esigner -NoLaunch
     # Xem danh sách mã phần mềm:
     .\install.ps1 -List
     # Chạy 1 dòng từ PowerShell (Admin):
@@ -17,21 +20,24 @@ param(
     [string[]]$App,
     [switch]$List,
     [switch]$Force,
-    [switch]$NoClean
+    [switch]$NoClean,
+    [switch]$NoLaunch
 )
 
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$ScriptVersion = "1.0.0"
+$ScriptVersion = "1.1.0"
 $CatalogUrls = @(
     "https://raw.githubusercontent.com/tankiem/TCT_CKS/main/catalog.json",
     "https://cdn.jsdelivr.net/gh/tankiem/TCT_CKS@main/catalog.json"
 )
 $WorkRoot = Join-Path $env:TEMP "TTCA_QuickInstall"
+$AppsRoot = Join-Path $env:LOCALAPPDATA "TTCA_Apps"
 $SuccessCodes = @(0, 3010, 1641)
 $CancelCodes = @(1602, 1223)
 $NonRetryHttpCodes = @(400, 401, 403, 404, 410, 451)
+$ExcludeLaunchPattern = "uninstall|unins0|remove|readme|huong.?dan|manual|guide|help|website|gioi.?thieu|changelog|license|update|updater|vcredist|dotnetfx|helper\.exe|setup\.exe|install"
 
 function Remove-Diacritics {
     param([string]$Text)
@@ -187,6 +193,11 @@ function Get-CatalogItems {
                 [void]$urls.Add($item.backup_url.Trim())
             }
 
+            $launchPaths = @()
+            if ($item.launch_paths) {
+                $launchPaths = @($item.launch_paths | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+            }
+
             $slug = Get-PackageSlug -Category $group.category -Name $item.name -UsedSlugs $usedSlugs
             [void]$items.Add([PSCustomObject]@{
                 Index          = $idx
@@ -199,6 +210,10 @@ function Get-CatalogItems {
                 SilentArgs     = $item.silent_args
                 TimeoutSeconds = if ($item.timeout_seconds) { [int]$item.timeout_seconds } else { 900 }
                 DetectName     = $item.detect_name
+                Portable       = [bool]$item.portable
+                NoLaunch       = [bool]$item.no_launch
+                LaunchHint     = $item.launch_hint
+                LaunchPaths    = $launchPaths
             })
             $idx++
         }
@@ -218,7 +233,8 @@ function Show-CatalogList {
             Write-Host "=== $currentCat ===" -ForegroundColor Cyan
         }
         $fbTag = if ($it.Urls.Count -gt 1) { " [+$($it.Urls.Count - 1) du phong]" } else { "" }
-        Write-Host ("  {0,2}. {1,-20} | {2}{3}" -f $it.Index, $it.Slug, $it.Name, $fbTag)
+        $pTag = if ($it.Portable) { " [portable]" } else { "" }
+        Write-Host ("  {0,2}. {1,-20} | {2}{3}{4}" -f $it.Index, $it.Slug, $it.Name, $pTag, $fbTag)
     }
     Write-Host ""
 }
@@ -458,16 +474,21 @@ function Get-InstallerScore {
 function Find-PackageInstaller {
     param(
         [string]$RootDir,
-        [string]$HintName
+        [string]$HintName,
+        [bool]$AllowJar = $false
     )
+    $exts = if ($AllowJar) { @(".exe", ".msi", ".jar") } else { @(".exe", ".msi") }
     $candidates = Get-ChildItem -Path $RootDir -Recurse -File |
-        Where-Object { $_.Extension.ToLowerInvariant() -in @(".exe", ".msi") }
+        Where-Object { $exts -contains $_.Extension.ToLowerInvariant() }
     if (-not $candidates) {
-        throw "Khong tim thay file .exe hoac .msi sau khi giai nen."
+        throw "Khong tim thay file .exe/.msi sau khi giai nen."
     }
 
     if (-not [string]::IsNullOrWhiteSpace($HintName)) {
         $key = $HintName.ToLowerInvariant()
+        $exact = $candidates | Where-Object { $_.Name.ToLowerInvariant() -eq $key }
+        if ($exact) { return ($exact | Select-Object -First 1) }
+
         $matched = $candidates | Where-Object {
             $_.Name.ToLowerInvariant().Contains($key) -or $_.FullName.ToLowerInvariant().Contains($key)
         }
@@ -485,18 +506,290 @@ function Get-InstallerKind {
     try {
         $fs = [System.IO.File]::OpenRead($InstallerPath)
         try {
-            $maxRead = [Math]::Min($fs.Length, 8 * 1024 * 1024)
-            $buf = New-Object byte[] $maxRead
-            $read = $fs.Read($buf, 0, $maxRead)
-            $text = [System.Text.Encoding]::ASCII.GetString($buf, 0, $read).ToLowerInvariant()
+            $headLen = [Math]::Min($fs.Length, 8 * 1024 * 1024)
+            $headBuf = New-Object byte[] $headLen
+            $readHead = $fs.Read($headBuf, 0, $headLen)
+            $text = [System.Text.Encoding]::ASCII.GetString($headBuf, 0, $readHead).ToLowerInvariant()
+            if ($fs.Length -gt $headLen) {
+                $tailLen = [int][Math]::Min($fs.Length - $headLen, 2 * 1024 * 1024)
+                [void]$fs.Seek(-$tailLen, [System.IO.SeekOrigin]::End)
+                $tailBuf = New-Object byte[] $tailLen
+                $readTail = $fs.Read($tailBuf, 0, $tailLen)
+                $text = $text + "`n" + [System.Text.Encoding]::ASCII.GetString($tailBuf, 0, $readTail).ToLowerInvariant()
+            }
+
             if ($text.Contains("inno setup")) { return "inno" }
-            if ($text.Contains("nullsoft") -or $text.Contains("nsis")) { return "nsis" }
+            if ($text.Contains("advanced installer") -or $text.Contains("caphyon") -or $text.Contains("lzmaextractor.dll")) { return "advinst" }
             if ($text.Contains("wixburn")) { return "wix" }
+            if ($text.Contains("nullsoft")) { return "nsis" }
+            if ($text.Contains("oracle corporation") -and ($text.Contains("jinstall.exe") -or $text.Contains("wrapper_jre") -or $text.Contains("jdk.exe"))) { return "java" }
+            if ($text.Contains("coccocupdatesetup") -or $text.Contains("googleupdatesetup")) { return "omaha" }
+            if ($text.Contains("7zs.sfx") -and ($text.Contains("firefox") -or $text.Contains("mozilla"))) { return "mozilla" }
+            if ($text.Contains("installshield")) { return "installshield" }
         } finally {
             $fs.Close()
         }
     } catch {}
     return "unknown"
+}
+
+function Get-ShortcutDirs {
+    $dirs = @(
+        "$env:PUBLIC\Desktop",
+        [Environment]::GetFolderPath("Desktop"),
+        "$env:ProgramData\Microsoft\Windows\Start Menu\Programs",
+        "$env:APPDATA\Microsoft\Windows\Start Menu\Programs"
+    )
+    return ($dirs | Where-Object { $_ -and (Test-Path $_) } | Select-Object -Unique)
+}
+
+function Get-ShortcutSnapshot {
+    $snap = @{}
+    foreach ($d in (Get-ShortcutDirs)) {
+        try {
+            Get-ChildItem -Path $d -Filter "*.lnk" -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object {
+                $snap[$_.FullName] = $_.LastWriteTimeUtc.Ticks
+            }
+        } catch {}
+    }
+    return $snap
+}
+
+function Get-UninstallSnapshot {
+    $snap = @{}
+    $roots = @(
+        "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*",
+        "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*",
+        "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*"
+    )
+    foreach ($r in $roots) {
+        try {
+            Get-ItemProperty -Path $r -ErrorAction SilentlyContinue | ForEach-Object {
+                $key = $_.PSPath
+                if ($key) {
+                    $snap[$key] = "$($_.DisplayName)|$($_.InstallLocation)|$($_.DisplayIcon)"
+                }
+            }
+        } catch {}
+    }
+    return $snap
+}
+
+function Find-JavaExe {
+    $cmd = Get-Command javaw.exe -ErrorAction SilentlyContinue
+    if ($cmd) { return $cmd.Source }
+    $roots = @("${env:ProgramFiles(x86)}\Java", "$env:ProgramFiles\Java")
+    foreach ($r in $roots) {
+        if (Test-Path $r) {
+            $found = Get-ChildItem -Path $r -Filter "javaw.exe" -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($found) { return $found.FullName }
+        }
+    }
+    return $null
+}
+
+function Start-DetachedTarget {
+    param([string]$TargetPath)
+    if ([string]::IsNullOrWhiteSpace($TargetPath) -or -not (Test-Path $TargetPath)) {
+        return $false
+    }
+    try {
+        $ext = [System.IO.Path]::GetExtension($TargetPath).ToLowerInvariant()
+        $workDir = Split-Path $TargetPath -Parent
+        if ($ext -eq ".jar") {
+            $javaw = Find-JavaExe
+            if ($javaw) {
+                Start-Process -FilePath $javaw -ArgumentList @("-jar", "`"$TargetPath`"") -WorkingDirectory $workDir | Out-Null
+                Write-Host "  [Mo app] Da khoi chay: $(Split-Path $TargetPath -Leaf)" -ForegroundColor Green
+                return $true
+            }
+            Start-Process -FilePath "explorer.exe" -ArgumentList "`"$workDir`"" | Out-Null
+            Write-Host "  [Mo thu muc] May chua co Java, da mo thu muc: $workDir" -ForegroundColor Yellow
+            return $true
+        }
+        if ($ext -eq ".lnk") {
+            Start-Process -FilePath $TargetPath | Out-Null
+        } else {
+            Start-Process -FilePath $TargetPath -WorkingDirectory $workDir | Out-Null
+        }
+        Write-Host "  [Mo app] Da khoi chay: $(Split-Path $TargetPath -Leaf)" -ForegroundColor Green
+        return $true
+    } catch {
+        Write-Warning "  Khong the tu mo '$TargetPath': $($_.Exception.Message)"
+        return $false
+    }
+}
+
+function Get-ShortcutScore {
+    param(
+        [string]$LnkPath,
+        [string[]]$Keywords,
+        $Shell
+    )
+    $base = [System.IO.Path]::GetFileNameWithoutExtension($LnkPath).ToLowerInvariant()
+    if ($base -match $ExcludeLaunchPattern) { return -1000 }
+    if ($LnkPath.ToLowerInvariant() -match "\\startup\\|\\administrative tools\\") { return -500 }
+
+    $target = ""
+    if ($Shell) {
+        try {
+            $sc = $Shell.CreateShortcut($LnkPath)
+            $target = "$($sc.TargetPath)"
+        } catch {}
+    }
+    if ($target) {
+        $tLeaf = (Split-Path $target -Leaf).ToLowerInvariant()
+        if ($tLeaf -match $ExcludeLaunchPattern) { return -1000 }
+        if ($target.ToLowerInvariant().EndsWith(".url") -or $target.ToLowerInvariant().EndsWith(".chm") -or $target.ToLowerInvariant().EndsWith(".pdf") -or $target.ToLowerInvariant().EndsWith(".txt")) {
+            return -1000
+        }
+    }
+
+    $score = 0
+    if ($LnkPath.ToLowerInvariant() -match "\\desktop\\") { $score += 50 }
+    if ($target -and (Test-Path $target) -and $target.ToLowerInvariant().EndsWith(".exe")) { $score += 30 }
+
+    $normBase = Remove-Diacritics $base
+    foreach ($kw in $Keywords) {
+        if (-not [string]::IsNullOrWhiteSpace($kw)) {
+            $kNorm = Remove-Diacritics $kw
+            if ($kNorm.Length -ge 2 -and $normBase.Contains($kNorm)) {
+                $score += 40
+            }
+        }
+    }
+    return $score
+}
+
+function Find-MainExeInDir {
+    param(
+        [string]$Dir,
+        [string[]]$Keywords
+    )
+    if ([string]::IsNullOrWhiteSpace($Dir) -or -not (Test-Path $Dir)) { return $null }
+    $exes = Get-ChildItem -Path $Dir -Filter "*.exe" -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name.ToLowerInvariant() -notmatch $ExcludeLaunchPattern }
+    if (-not $exes) {
+        $exes = Get-ChildItem -Path $Dir -Filter "*.exe" -Recurse -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name.ToLowerInvariant() -notmatch $ExcludeLaunchPattern } |
+            Select-Object -First 20
+    }
+    if (-not $exes) { return $null }
+
+    $best = $null
+    $bestScore = -1
+    foreach ($f in $exes) {
+        $s = 10
+        $nNorm = Remove-Diacritics ([System.IO.Path]::GetFileNameWithoutExtension($f.Name))
+        foreach ($kw in $Keywords) {
+            if (-not [string]::IsNullOrWhiteSpace($kw)) {
+                $kNorm = Remove-Diacritics $kw
+                if ($kNorm.Length -ge 2 -and $nNorm.Contains($kNorm)) { $s += 50 }
+            }
+        }
+        if ($s -gt $bestScore) {
+            $bestScore = $s
+            $best = $f.FullName
+        }
+    }
+    return $best
+}
+
+function Invoke-AutoLaunch {
+    param(
+        $Pkg,
+        [hashtable]$BeforeLinks,
+        [hashtable]$BeforeReg
+    )
+    if ($NoLaunch -or $Pkg.NoLaunch) {
+        if ($Pkg.NoLaunch) {
+            Write-Host "  [Thong tin] Goi thu vien/runtime nen khong can mo giao dien." -ForegroundColor DarkGray
+        }
+        return
+    }
+
+    # Tier 1: Explicit launch paths from catalog.json
+    if ($Pkg.LaunchPaths -and $Pkg.LaunchPaths.Count -gt 0) {
+        foreach ($rawPath in $Pkg.LaunchPaths) {
+            $expanded = [Environment]::ExpandEnvironmentVariables($rawPath)
+            if (Test-Path $expanded) {
+                if (Start-DetachedTarget $expanded) { return }
+            }
+        }
+    }
+
+    $keywords = @($Pkg.LaunchHint, $Pkg.DetectName, $Pkg.Slug, $Pkg.Name) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+    $shell = $null
+    try { $shell = New-Object -ComObject WScript.Shell } catch {}
+
+    # Tier 2: Newly created or modified Desktop / Start Menu shortcuts
+    if ($BeforeLinks) {
+        $afterLinks = Get-ShortcutSnapshot
+        $changed = @()
+        foreach ($path in $afterLinks.Keys) {
+            if (-not $BeforeLinks.ContainsKey($path) -or $BeforeLinks[$path] -ne $afterLinks[$path]) {
+                $changed += $path
+            }
+        }
+        if ($changed.Count -gt 0) {
+            $ranked = $changed | ForEach-Object {
+                [PSCustomObject]@{ Path = $_; Score = (Get-ShortcutScore -LnkPath $_ -Keywords $keywords -Shell $shell) }
+            } | Where-Object { $_.Score -ge 0 } | Sort-Object Score -Descending
+            foreach ($cand in $ranked) {
+                if (Start-DetachedTarget $cand.Path) { return }
+            }
+        }
+    }
+
+    # Tier 3: Newly added/updated Registry Uninstall entries (DisplayIcon / InstallLocation)
+    if ($BeforeReg) {
+        $afterReg = Get-UninstallSnapshot
+        foreach ($key in $afterReg.Keys) {
+            if ($BeforeReg.ContainsKey($key) -and $BeforeReg[$key] -eq $afterReg[$key]) { continue }
+            $parts = $afterReg[$key] -split "\|", 3
+            $dispName = $parts[0]
+            $instLoc = ($parts[1] -replace '"', '').Trim()
+            $dispIcon = ($parts[2] -replace '"', '').Trim()
+            if ($dispIcon -match ",\s*-?\d+$") {
+                $dispIcon = ($dispIcon -replace ",\s*-?\d+$", "").Trim()
+            }
+            if ($dispIcon -and $dispIcon.ToLowerInvariant().EndsWith(".exe") -and (Test-Path $dispIcon)) {
+                if ((Split-Path $dispIcon -Leaf).ToLowerInvariant() -notmatch $ExcludeLaunchPattern) {
+                    if (Start-DetachedTarget $dispIcon) { return }
+                }
+            }
+            if ($instLoc -and (Test-Path $instLoc)) {
+                $exe = Find-MainExeInDir -Dir $instLoc -Keywords @($Pkg.LaunchHint, $dispName, $Pkg.Slug)
+                if ($exe -and (Start-DetachedTarget $exe)) { return }
+            }
+        }
+    }
+
+    # Tier 4: Search existing shortcuts matching LaunchHint / DetectName
+    $matchHints = @($Pkg.LaunchHint, $Pkg.DetectName) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+    if ($matchHints.Count -gt 0) {
+        $allLnks = (Get-ShortcutSnapshot).Keys
+        $matched = @()
+        foreach ($lnk in $allLnks) {
+            $bNorm = Remove-Diacritics ([System.IO.Path]::GetFileNameWithoutExtension($lnk))
+            foreach ($h in $matchHints) {
+                $hNorm = Remove-Diacritics $h
+                if ($hNorm.Length -ge 2 -and $bNorm.Contains($hNorm)) {
+                    $sc = Get-ShortcutScore -LnkPath $lnk -Keywords $matchHints -Shell $shell
+                    if ($sc -ge 0) {
+                        $matched += [PSCustomObject]@{ Path = $lnk; Score = $sc }
+                    }
+                    break
+                }
+            }
+        }
+        if ($matched.Count -gt 0) {
+            $top = $matched | Sort-Object Score -Descending | Select-Object -First 1
+            if (Start-DetachedTarget $top.Path) { return }
+        }
+    }
+
+    Write-Host "  [Luu y] Da cai xong nhung chua tu dong tim duoc file mo ung dung (co the la plugin chay nen)." -ForegroundColor Yellow
 }
 
 function Install-SinglePackage {
@@ -508,6 +801,7 @@ function Install-SinglePackage {
 
     if (-not $Force -and (Test-PackageInstalled $Pkg.DetectName)) {
         Write-Host "  [BO QUA] Phan mem da duoc cai san tren may." -ForegroundColor Green
+        Invoke-AutoLaunch -Pkg $Pkg -BeforeLinks $null -BeforeReg $null
         return $true
     }
 
@@ -522,10 +816,29 @@ function Install-SinglePackage {
         if ($ext -eq ".zip" -or $ext -eq ".rar") {
             Write-Host "  [Giai nen] Dang giai nen $ext ..."
             $extracted = Expand-PackageArchive -ArchivePath $downloaded -ExtractDir $exDir
-            $installerFile = Find-PackageInstaller -RootDir $extracted -HintName $Pkg.Installer
+            $installerFile = Find-PackageInstaller -RootDir $extracted -HintName $Pkg.Installer -AllowJar $Pkg.Portable
             $installerPath = $installerFile.FullName
         } else {
             $installerPath = $downloaded
+        }
+
+        # Portable package: copy to persistent %LOCALAPPDATA%\TTCA_Apps\<slug> and launch directly
+        if ($Pkg.Portable) {
+            $srcDir = Split-Path $installerPath -Parent
+            $targetFileName = Split-Path $installerPath -Leaf
+            $destAppDir = Join-Path $AppsRoot $Pkg.Slug
+            New-Item -ItemType Directory -Path $destAppDir -Force | Out-Null
+            try {
+                Copy-Item -Path (Join-Path $srcDir "*") -Destination $destAppDir -Recurse -Force
+            } catch {
+                Write-Warning "  Mot so file dang duoc su dung, giu nguyen ban hien co: $($_.Exception.Message)"
+            }
+            $persistedTarget = Join-Path $destAppDir $targetFileName
+            Write-Host "  [THANH CONG] Da luu ban portable tai: $destAppDir" -ForegroundColor Green
+            if (-not $NoLaunch -and -not $Pkg.NoLaunch) {
+                [void](Start-DetachedTarget $persistedTarget)
+            }
+            return $true
         }
 
         $isMsi = $installerPath.ToLowerInvariant().EndsWith(".msi")
@@ -538,15 +851,23 @@ function Install-SinglePackage {
         } else {
             $kind = Get-InstallerKind $installerPath
             switch ($kind) {
-                "msi"  { $mode = "inferred"; $argList = @("/qn", "/norestart") }
-                "inno" { $mode = "inferred"; $argList = @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-") }
-                "nsis" { $mode = "inferred"; $argList = @("/S") }
-                "wix"  { $mode = "inferred"; $argList = @("/quiet", "/norestart") }
-                default { $mode = "interactive"; $argList = @() }
+                "msi"           { $mode = "inferred"; $argList = @("/qn", "/norestart") }
+                "inno"          { $mode = "inferred"; $argList = @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-") }
+                "advinst"       { $mode = "inferred"; $argList = @("/exenoui", "/qn", "/norestart") }
+                "nsis"          { $mode = "inferred"; $argList = @("/S") }
+                "wix"           { $mode = "inferred"; $argList = @("/quiet", "/norestart") }
+                "java"          { $mode = "inferred"; $argList = @("/s") }
+                "mozilla"       { $mode = "inferred"; $argList = @("-ms") }
+                "omaha"         { $mode = "inferred"; $argList = @("/silent", "/install") }
+                "installshield" { $mode = "inferred"; $argList = @("/s", '/v"/qn /norestart"') }
+                default         { $mode = "interactive"; $argList = @() }
             }
         }
 
-        Write-Host "  [Cai dat] File: $(Split-Path $installerPath -Leaf) (mode=$mode)"
+        $beforeLinks = Get-ShortcutSnapshot
+        $beforeReg = Get-UninstallSnapshot
+
+        Write-Host "  [Cai dat] File: $(Split-Path $installerPath -Leaf) (mode=$mode, args=$($argList -join ' '))"
         if ($isMsi) {
             $msiArgs = @("/i", "`"$installerPath`"") + $argList
             $proc = Start-Process -FilePath "msiexec.exe" -ArgumentList $msiArgs -WorkingDirectory (Split-Path $installerPath -Parent) -Wait -PassThru
@@ -559,6 +880,8 @@ function Install-SinglePackage {
         $rc = $proc.ExitCode
         if ($SuccessCodes -contains $rc) {
             Write-Host "  [THANH CONG] Da cai xong $($Pkg.Name) (rc=$rc)" -ForegroundColor Green
+            Start-Sleep -Milliseconds 1200
+            Invoke-AutoLaunch -Pkg $Pkg -BeforeLinks $beforeLinks -BeforeReg $beforeReg
             return $true
         }
         if ($CancelCodes -contains $rc) {
@@ -566,7 +889,7 @@ function Install-SinglePackage {
             return $false
         }
 
-        if ($mode -eq "inferred") {
+        if ($argList.Count -gt 0) {
             Write-Warning "  Cai ngam tra ve ma loi $rc -> dang mo bo cai thu cong..."
             if ($isMsi) {
                 $proc2 = Start-Process -FilePath "msiexec.exe" -ArgumentList @("/i", "`"$installerPath`"") -Wait -PassThru
@@ -575,6 +898,8 @@ function Install-SinglePackage {
             }
             if ($SuccessCodes -contains $proc2.ExitCode) {
                 Write-Host "  [THANH CONG] Hoan tat cai dat $($Pkg.Name)." -ForegroundColor Green
+                Start-Sleep -Milliseconds 1200
+                Invoke-AutoLaunch -Pkg $Pkg -BeforeLinks $beforeLinks -BeforeReg $beforeReg
                 return $true
             }
             throw "Bo cai tra ve ma loi $($proc2.ExitCode)"
@@ -659,6 +984,7 @@ if (-not (Test-IsAdmin)) {
         if ($App) { $reArgs += @("-App", (($App -join ","))) }
         if ($Force) { $reArgs += "-Force" }
         if ($NoClean) { $reArgs += "-NoClean" }
+        if ($NoLaunch) { $reArgs += "-NoLaunch" }
         Start-Process -FilePath "powershell.exe" -ArgumentList $reArgs -Verb RunAs
         exit 0
     } else {

@@ -1,9 +1,10 @@
-# Cài đặt nhanh riêng lẻ từng plugin (PowerShell & CMD)
+# Cài đặt nhanh riêng lẻ từng plugin (PowerShell & CMD — Tự cài ngầm & Tự mở)
 
 Tài liệu này được sinh tự động từ [`catalog.json`](catalog.json). Dùng khi khách hàng chỉ cần cài nhanh **1–2 plugin** mà không cần tải cả `TTCA.exe`.
 
-- **PowerShell (`install.ps1`)**: Tự đọc trực tiếp `catalog.json` online (kèm link dự phòng `fallback_urls`), tự giải nén `.zip`/`.rar`, tự cài ngầm.
-- **CMD (`install.cmd`)**: Chạy thuần trên Command Prompt, **không cần PowerShell** (hỗ trợ cả Windows 7 qua `certutil` + `cscript`).
+- **PowerShell (`install.ps1` v1.1.0)**: Tự đọc trực tiếp `catalog.json` online (kèm link dự phòng `fallback_urls`), tự giải nén `.zip`/`.rar`, **tự cài ngầm (silent)** (Inno Setup, NSIS, MSI, Advanced Installer, Java, Firefox, Omaha/Cốc Cốc/sfive) và **tự động mở chương trình sau khi cài**. (Thêm `-NoLaunch` nếu muốn tắt tự mở.)
+- **CMD (`install.cmd` v1.1.0)**: Chạy thuần trên Command Prompt, **không cần PowerShell** (hỗ trợ cả Windows 7 qua `certutil` + `cscript`), **tự cài ngầm (silent)** và **tự động mở chương trình sau khi cài**. (Thêm `nolaunch` trước mã slug nếu muốn tắt tự mở.)
+- **Gói portable** (`hq-lsdl`, `ky-xml-offline`, `vina-gen`, `viettel-gen`, `viettel-hopdong`, `vnpt-v8`): Tự giải nén, lưu cố định vào `%LOCALAPPDATA%\TTCA_Apps\<slug>` rồi mở ngay.
 
 ---
 

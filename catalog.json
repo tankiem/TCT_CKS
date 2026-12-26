@@ -4,25 +4,53 @@
     "items": [
       {
         "name": "HQ LSDL",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/eSign_v20261028.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/eSign_v20261028.zip",
+        "installer": "Sign.exe",
+        "portable": true,
+        "launch_hint": "Sign"
       },
       {
         "name": "eSigner 1.1.0",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/eSigner_1.1.0_setup-1-1.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/eSigner_1.1.0_setup-1-1.zip",
+        "installer": "eSigner_1.1.0_setup.exe",
+        "silent_args": [
+          "/VERYSILENT",
+          "/SUPPRESSMSGBOXES",
+          "/NORESTART",
+          "/SP-"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "eSigner",
+        "launch_paths": [
+          "%ProgramFiles(x86)%\\eSignerJava\\eSignerJava.exe",
+          "%ProgramFiles%\\eSignerJava\\eSignerJava.exe"
+        ]
       },
       {
         "name": "kí pdf dvc",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Signing-agent-20261030-1123.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Signing-agent-20261030-1123.zip",
+        "installer": "MbfsPdfSigner_Setup_1_0_12.exe",
+        "silent_args": [
+          "/VERYSILENT",
+          "/SUPPRESSMSGBOXES",
+          "/NORESTART",
+          "/SP-"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "MbfsPdfSigner"
       },
       {
         "name": "CT Signing Hub",
         "url": "https://chukysoca.com/wp-content/uploads/2026/07/CTSigningHub_signed_1.2-1.rar",
         "installer": "CTSigningHub.exe",
         "silent_args": [
-          "/qn"
+          "/exenoui",
+          "/qn",
+          "/norestart"
         ],
         "timeout_seconds": 900,
-        "detect_name": "CTSigningHub"
+        "detect_name": "CTSigningHub",
+        "launch_hint": "CTSigningHub"
       },
       {
         "name": "JAVA HẢI QUAN",
@@ -31,19 +59,49 @@
         "silent_args": [
           "/s"
         ],
-        "timeout_seconds": 900
+        "timeout_seconds": 900,
+        "no_launch": true
       },
       {
         "name": "Ký file XML Offline",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/KyOfflineXML.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/KyOfflineXML.zip",
+        "installer": "SIGN_XML_UI.jar",
+        "portable": true,
+        "launch_hint": "SIGN_XML_UI"
       },
       {
         "name": "HTKK",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/HTKK_v5.8.6_signed.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/HTKK_v5.8.6_signed.rar",
+        "installer": "HTKK.msi",
+        "silent_args": [
+          "/qn",
+          "/norestart"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "HTKK",
+        "launch_paths": [
+          "%ProgramFiles(x86)%\\HTKK\\Project\\HTKK.exe",
+          "%ProgramFiles%\\HTKK\\Project\\HTKK.exe",
+          "C:\\HTKK\\Project\\HTKK.exe"
+        ]
       },
       {
         "name": "ITAXVIEWER",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/iTaxViewer2.9.3v.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/iTaxViewer2.9.3v.zip",
+        "installer": "iTaxViewer2.9.3.exe",
+        "silent_args": [
+          "/VERYSILENT",
+          "/SUPPRESSMSGBOXES",
+          "/NORESTART",
+          "/SP-"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "iTaxViewer",
+        "launch_paths": [
+          "%ProgramFiles(x86)%\\iTax Viewer\\iTaxViewer.exe",
+          "%ProgramFiles%\\iTax Viewer\\iTaxViewer.exe",
+          "%ProgramFiles(x86)%\\iTaxViewer\\iTaxViewer.exe"
+        ]
       }
     ]
   },
@@ -52,23 +110,51 @@
     "items": [
       {
         "name": "Token manager Vina-CA V3",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vinaca3.1-1.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vinaca3.1-1.rar",
+        "installer": "vina-ca_installer.exe",
+        "silent_args": [
+          "/S"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "Vina-CA"
       },
       {
         "name": "Token manager Vina-CA V5",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vinacav5.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vinacav5.rar",
+        "installer": "vinacav5.exe",
+        "silent_args": [
+          "/S"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "VINA-CA"
       },
       {
         "name": "Token manager Vina-CA V6",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/setuptokenv6.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/setuptokenv6.rar",
+        "installer": "setuptokenv6.exe",
+        "silent_args": [
+          "/S"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "VINA-CA"
       },
       {
         "name": "Tool ký hoá đơn VINA (SMARTVAS)",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/SmartVas3.0Setup.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/SmartVas3.0Setup.rar",
+        "installer": "SmartVas3.0Setup.msi",
+        "silent_args": [
+          "/qn",
+          "/norestart"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "SmartVas"
       },
       {
         "name": "TOOL GEN",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/gen-vina.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/gen-vina.rar",
+        "installer": "Vina_RA2.exe",
+        "portable": true,
+        "launch_hint": "Vina_RA2"
       }
     ]
   },
@@ -77,7 +163,16 @@
     "items": [
       {
         "name": "FAST TOKEN V1",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Setup-FAST.exe_.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Setup-FAST.exe_.zip",
+        "installer": "Setup FAST.exe",
+        "silent_args": [
+          "/VERYSILENT",
+          "/SUPPRESSMSGBOXES",
+          "/NORESTART",
+          "/SP-"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "FastCA"
       },
       {
         "name": "CYBER SIGN (KÍ HOÁ ĐƠN + BHXH)",
@@ -86,7 +181,8 @@
         "silent_args": [
           "/q"
         ],
-        "timeout_seconds": 900
+        "timeout_seconds": 900,
+        "launch_hint": "CyberSign"
       }
     ]
   },
@@ -95,15 +191,34 @@
     "items": [
       {
         "name": "Token manager",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/easyca_csp11_v1_installer.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/easyca_csp11_v1_installer.rar",
+        "installer": "easyca_csp11_v1_installer.exe",
+        "silent_args": [
+          "/S"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "EASYCA"
       },
       {
         "name": "Token manager (Update)",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/easyca_csp11_v1_mgr_update-moi-nhat.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/easyca_csp11_v1_mgr_update-moi-nhat.zip",
+        "installer": "easyca_csp11_v1_mgr_update.exe",
+        "silent_args": [
+          "/S"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "EASYCA"
       },
       {
         "name": "Tool ký hoá đơn EASY",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/EasyInvoiceSigningTool10022023.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/EasyInvoiceSigningTool10022023.zip",
+        "installer": "EasyInvoiceSigningTool.msi",
+        "silent_args": [
+          "/qn",
+          "/norestart"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "EasyInvoice"
       }
     ]
   },
@@ -112,32 +227,59 @@
     "items": [
       {
         "name": "Token manager Viettel-CA V6",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Token-Viettel-V6.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Token-Viettel-V6.rar",
+        "installer": "viettel-ca_v6.exe",
+        "silent_args": [
+          "/S"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "Viettel-CA"
       },
       {
         "name": "Token manager Viettel-CA V5",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Setup_Viettel-CA_v5.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Setup_Viettel-CA_v5.rar",
+        "installer": "Setup_Viettel-CA_v5.exe",
+        "silent_args": [
+          "/S"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "Viettel-CA"
       },
       {
         "name": "Tool ký BHXH VIETTEL",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vBHXHSigningToolSocket_Setup_30.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vBHXHSigningToolSocket_Setup_30.zip",
+        "installer": "vBHXHSigningToolSocket_Setup_30.exe",
+        "silent_args": [
+          "/S"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "vBHXH"
       },
       {
         "name": "Tool ký hoá đơn (Sinvoice)",
         "url": "https://chukysoca.com/wp-content/uploads/2026/07/Viettel_tool_ki_so_v1.0.5.rar",
         "installer": "Viettel_tool_ki_so_v1.0.5.exe",
         "silent_args": [
-          "/q"
+          "/exenoui",
+          "/qn",
+          "/norestart"
         ],
-        "timeout_seconds": 900
+        "timeout_seconds": 900,
+        "launch_hint": "Viettel"
       },
       {
         "name": "Tool gen viettel",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vt-gen.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vt-gen.zip",
+        "installer": "Viettel-CA Tool v2.0.exe",
+        "portable": true,
+        "launch_hint": "Viettel-CA Tool"
       },
       {
         "name": "Tool kí hợp đồng điện tử viettel",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Tool-ki-hop-dong-VIETTEL.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Tool-ki-hop-dong-VIETTEL.rar",
+        "installer": "SignServer.exe",
+        "portable": true,
+        "launch_hint": "SignServer"
       }
     ]
   },
@@ -147,7 +289,12 @@
       {
         "name": "Token manager",
         "url": "https://chukysoca.com/wp-content/uploads/2026/07/ncca_csp11_v1.rar",
-        "timeout_seconds": 900
+        "installer": "ncca_csp11_v1.exe",
+        "silent_args": [
+          "/S"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "NC-CA"
       }
     ]
   },
@@ -156,15 +303,37 @@
     "items": [
       {
         "name": "Token manager V3",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/FPT_Installer_3.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/FPT_Installer_3.rar",
+        "installer": "FPT_Installer.exe",
+        "silent_args": [
+          "/exenoui",
+          "/qn",
+          "/norestart"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "FPT"
       },
       {
         "name": "Token manager V4",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/FPT-V4.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/FPT-V4.rar",
+        "installer": "fptca_v4_installer.exe",
+        "silent_args": [
+          "/S"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "FPT"
       },
       {
         "name": "Tool gia hạn FPT",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/FPT_Installer_encrypt169.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/FPT_Installer_encrypt169.rar",
+        "installer": "FPT_Installer.exe",
+        "silent_args": [
+          "/exenoui",
+          "/qn",
+          "/norestart"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "FPT"
       }
     ]
   },
@@ -173,11 +342,15 @@
     "items": [
       {
         "name": "Token manager",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/VIN-CA-Token-Manager-v1.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/VIN-CA-Token-Manager-v1.zip",
+        "installer": "Setup.exe",
+        "launch_hint": "VINCA"
       },
       {
         "name": "Tool Gen VINCA",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/VIN-CA-Token-Manager-v1-1.zip"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/VIN-CA-Token-Manager-v1-1.zip",
+        "installer": "Setup.exe",
+        "launch_hint": "VINCA"
       }
     ]
   },
@@ -186,67 +359,155 @@
     "items": [
       {
         "name": "UltraViewer 6.6.124",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/UltraViewer_setup_6.6.124_vi.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/UltraViewer_setup_6.6.124_vi.rar",
+        "installer": "UltraViewer_setup_6.6.124_vi.exe",
+        "silent_args": [
+          "/VERYSILENT",
+          "/SUPPRESSMSGBOXES",
+          "/NORESTART",
+          "/SP-"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "UltraViewer",
+        "launch_paths": [
+          "%ProgramFiles(x86)%\\UltraViewer\\UltraViewer_Desktop.exe",
+          "%ProgramFiles%\\UltraViewer\\UltraViewer_Desktop.exe"
+        ]
       },
       {
         "name": "Foxit Reader",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/foxitreader901-enu-setup-1.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/foxitreader901-enu-setup-1.rar",
+        "installer": "foxitreader901-enu-setup (1).msi",
+        "silent_args": [
+          "/qn",
+          "/norestart"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "Foxit Reader",
+        "launch_paths": [
+          "%ProgramFiles(x86)%\\Foxit Software\\Foxit Reader\\FoxitReader.exe",
+          "%ProgramFiles%\\Foxit Software\\Foxit Reader\\FoxitReader.exe"
+        ]
       },
       {
         "name": "Java Plug-in 7u3",
         "url": "https://chukysoca.com/wp-content/uploads/2026/07/jre-7u3-windows-i586-1.zip",
+        "installer": "jre-7u3-windows-i586.exe",
         "silent_args": [
           "/s"
         ],
-        "timeout_seconds": 900
+        "timeout_seconds": 900,
+        "no_launch": true
       },
       {
         "name": "Java Plug-in 7u79",
         "url": "https://chukysoca.com/wp-content/uploads/2026/08/jdk-7u79-windows-i586.rar",
+        "installer": "jdk-7u79-windows-i586.exe",
         "silent_args": [
           "/s"
         ],
-        "timeout_seconds": 900
+        "timeout_seconds": 900,
+        "no_launch": true
       },
       {
         "name": "Java Plug-in 8u121",
         "url": "https://chukysoca.com/wp-content/uploads/2026/07/jre-8u121-windows-i586-1.rar",
+        "installer": "jre-8u121-windows-i586.exe",
         "silent_args": [
           "/s"
         ],
-        "timeout_seconds": 900
+        "timeout_seconds": 900,
+        "no_launch": true
       },
       {
         "name": "Java Plug-in 8u251",
         "url": "https://chukysoca.com/wp-content/uploads/2026/07/jre-8u121-windows-i586.rar",
+        "installer": "jre-8u121-windows-i586.exe",
         "silent_args": [
           "/s"
         ],
-        "timeout_seconds": 900
+        "timeout_seconds": 900,
+        "no_launch": true
       },
       {
         "name": "Firefox 47",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/08/Firefox-Setup-47.0.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/08/Firefox-Setup-47.0.rar",
+        "installer": "Firefox Setup 47.0.exe",
+        "silent_args": [
+          "-ms"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "Firefox",
+        "launch_paths": [
+          "%ProgramFiles%\\Mozilla Firefox\\firefox.exe",
+          "%ProgramFiles(x86)%\\Mozilla Firefox\\firefox.exe"
+        ]
       },
       {
         "name": "Firefox 49",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/08/firefox_4902_32bit.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/08/firefox_4902_32bit.rar",
+        "installer": "firefox_4902_32bit.exe",
+        "silent_args": [
+          "-ms"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "Firefox",
+        "launch_paths": [
+          "%ProgramFiles%\\Mozilla Firefox\\firefox.exe",
+          "%ProgramFiles(x86)%\\Mozilla Firefox\\firefox.exe"
+        ]
       },
       {
         "name": "Cốc Cốc 80",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/standalone_coccoc_vi_machine-version-80.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/standalone_coccoc_vi_machine-version-80.rar",
+        "installer": "standalone_coccoc_vi_machine version 80.exe",
+        "silent_args": [
+          "/silent",
+          "/install"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "Coc Coc",
+        "launch_paths": [
+          "%ProgramFiles%\\CocCoc\\Browser\\Application\\browser.exe",
+          "%ProgramFiles(x86)%\\CocCoc\\Browser\\Application\\browser.exe",
+          "%LocalAppData%\\CocCoc\\Browser\\Application\\browser.exe"
+        ]
       },
       {
         "name": "Trình duyệt sfive (hải quan 24/7)",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/sfive-browser.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/sfive-browser.rar",
+        "installer": "sfive-browser.exe",
+        "silent_args": [
+          "/silent",
+          "/install"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "sfive"
       },
       {
         "name": "PM KÍ PDF NEAC",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/NEAC_Signed_Soft_v1.6.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/NEAC_Signed_Soft_v1.6.rar",
+        "installer": "NEAC_Signed_Soft_v1.6.exe",
+        "silent_args": [
+          "/exenoui",
+          "/qn",
+          "/norestart"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "NEAC"
       },
       {
         "name": "Tool ký kho bạc nhà nước 2.0",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/SignatureAppXp_Setup_2.0.rar"
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/SignatureAppXp_Setup_2.0.rar",
+        "installer": "SignatureAppXp_Setup_2.0.exe",
+        "silent_args": [
+          "/VERYSILENT",
+          "/SUPPRESSMSGBOXES",
+          "/NORESTART",
+          "/SP-"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "SignatureAppXp"
       }
     ]
   },
@@ -256,17 +517,37 @@
       {
         "name": "PLUGIN GIA HẠN + CẤP MỚI",
         "url": "https://chukysoca.com/wp-content/uploads/2026/07/VNPT_CAMS_Plugin_Setup.rar",
-        "timeout_seconds": 900
+        "installer": "VNPT_CAMS_Plugin_Setup.exe",
+        "silent_args": [
+          "/VERYSILENT",
+          "/SUPPRESSMSGBOXES",
+          "/NORESTART",
+          "/SP-"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "VNPT-CAMS"
       },
       {
         "name": "PLUGIN HOÁ ĐƠN + KÍ HỢP ĐỒNG + DVC",
         "url": "https://smartca.vnpt.vn/download/VNPT-CA%20Plugin_Office_Setup.exe",
-        "timeout_seconds": 900
+        "fallback_urls": [
+          "https://chukysoca.com/wp-content/uploads/2026/07/VNPT-CA-Plugin_Office_Setup.rar"
+        ],
+        "silent_args": [
+          "/VERYSILENT",
+          "/SUPPRESSMSGBOXES",
+          "/NORESTART",
+          "/SP-"
+        ],
+        "timeout_seconds": 900,
+        "launch_hint": "VNPT-CA Plugin"
       },
       {
         "name": "TOKEN ADMIN V8",
         "url": "https://chukysoca.com/wp-content/uploads/2026/07/vnpt-ca_mgr_ADMIN_v8.rar",
-        "timeout_seconds": 900
+        "installer": "vnpt-ca_mgr_ADMIN_v8.exe",
+        "portable": true,
+        "launch_hint": "VNPT-CA Ace"
       }
     ]
   }

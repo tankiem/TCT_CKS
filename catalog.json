@@ -71,7 +71,7 @@
       },
       {
         "name": "HTKK",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/HTKK_v5.8.6_signed.rar",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/HTKK_5.9.0_signed.rar",
         "installer": "HTKK.msi",
         "silent_args": [
           "/qn",
@@ -269,7 +269,7 @@
       },
       {
         "name": "Tool gen viettel",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/vt-gen.zip",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/Viettel-CA-Tool-Cap-CTS-v2.0_update.rar",
         "installer": "Viettel-CA Tool v2.0.exe",
         "portable": true,
         "launch_hint": "Viettel-CA Tool"
@@ -348,7 +348,7 @@
       },
       {
         "name": "Tool Gen VINCA",
-        "url": "https://chukysoca.com/wp-content/uploads/2026/07/VIN-CA-Token-Manager-v1-1.zip",
+        "url": "https://chukysoca.com/wp-content/uploads/2026/07/gen-app-6.exe_.zip",
         "installer": "Setup.exe",
         "launch_hint": "VINCA"
       }

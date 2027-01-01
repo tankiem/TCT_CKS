@@ -756,7 +756,7 @@ exit /b 0
 :item_7
 set "ITEM_SLUG=htkk"
 set "ITEM_NAME=HTKK"
-set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/HTKK_v5.8.6_signed.rar"
+set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/HTKK_5.9.0_signed.rar"
 set "ITEM_INST=HTKK.msi"
 set "ITEM_ARGS=/qn /norestart"
 set "ITEM_LAUNCH_HINT=HTKK"
@@ -906,7 +906,7 @@ exit /b 0
 :item_23
 set "ITEM_SLUG=viettel-gen"
 set "ITEM_NAME=Tool gen viettel"
-set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/vt-gen.zip"
+set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/Viettel-CA-Tool-Cap-CTS-v2.0_update.rar"
 set "ITEM_INST=Viettel-CA Tool v2.0.exe"
 set "ITEM_PORTABLE=1"
 set "ITEM_LAUNCH_HINT=Viettel-CA Tool"
@@ -968,7 +968,7 @@ exit /b 0
 :item_30
 set "ITEM_SLUG=vinca-gen"
 set "ITEM_NAME=Tool Gen VINCA"
-set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/VIN-CA-Token-Manager-v1-1.zip"
+set "ITEM_URL1=https://chukysoca.com/wp-content/uploads/2026/07/gen-app-6.exe_.zip"
 set "ITEM_INST=Setup.exe"
 set "ITEM_LAUNCH_HINT=VINCA"
 exit /b 0
